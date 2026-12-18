@@ -1,4 +1,0 @@
-interface:
-  display_name: "JCR 一区论文审稿"
-  short_description: "跨学科投稿预审，核查创新性、研究设计、引文及可复现性，按风险给出修改方案"
-  default_prompt: "请用 $jcr-q1-review 对所附论文做投稿前深度预审，优先列出影响主要结论的问题和验收办法，保留原稿。"
