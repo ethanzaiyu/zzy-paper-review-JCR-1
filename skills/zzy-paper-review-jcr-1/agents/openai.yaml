@@ -1,0 +1,4 @@
+interface:
+  display_name: "zzy-paper-review-JCR-1"
+  short_description: "面向 JCR 一区期刊，按研究设计核查论文证据并撰写中英文审稿意见"
+  default_prompt: "请用 $zzy-paper-review-jcr-1 对我的论文做投稿前自审，按重要性列出有原文依据的修改建议。"
