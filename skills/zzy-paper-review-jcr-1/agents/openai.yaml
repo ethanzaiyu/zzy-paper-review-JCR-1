@@ -1,4 +1,4 @@
 interface:
-  display_name: "ZZY 论文审稿 · JCR Q1 V2.0"
-  short_description: "跨学科投稿预审、创新查新、引文与数据复核、模拟外审和返修追踪"
-  default_prompt: "请用 $zzy-paper-review-jcr-1 开展完整投稿预审，列出证据、修改优先级和验收标准，保留原稿。"
+  display_name: "ZZY 论文审稿 · JCR Q1 V3.0"
+  short_description: "跨学科审稿与返修复核，定位原文、复算数据、检查引文并按影响排序"
+  default_prompt: "请用 $zzy-paper-review-jcr-1 预审我的稿件，指出证据最强的贡献、最影响投稿的风险、原文位置与最小修订方案，保留原稿。"

@@ -1,0 +1,2 @@
+result,location,metric,input_unit,unit,reported,tolerance,n,record,x,y
+C1,L2,relative_pct,count,%,10,0.5,1,L4,80,90

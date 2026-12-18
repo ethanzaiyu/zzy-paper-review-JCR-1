@@ -1,8 +1,8 @@
-# ZZY JCR Q1 Review V2.0 · 论文投稿前证据核查
+# ZZY JCR Q1 Review V3.0 · 论文投稿前证据核查
 
-[主指令](../skills/zzy-paper-review-jcr-1/SKILL.md) · [12 类研究设计](../skills/zzy-paper-review-jcr-1/references/designs.md) · [引文与复算规则](../skills/zzy-paper-review-jcr-1/references/evidence.md)
+[主指令](../skills/zzy-paper-review-jcr-1/SKILL.md) · [研究设计指南](../skills/zzy-paper-review-jcr-1/references/study-designs.md) · [引文与复算规则](../skills/zzy-paper-review-jcr-1/references/evidence.md)
 
-适合想先弄清“哪些结论站得住，哪些结论需要补证据”的作者。V2.0 已合并两个版本。由旧版 `jcr-q1-review` 迁移时，安装统一版本并停用旧版。
+适合想先弄清“哪些结论站得住，哪些结论需要补证据”的作者。V3.0 延续 V2.0 的统一入口，更新时需同时替换 scripts 和 references。由旧版 `jcr-q1-review` 迁移时，安装统一版本并停用旧版。
 
 ## 安装与调用 / Installation
 
@@ -26,6 +26,17 @@ $zzy-paper-review-jcr-1 只查引文。逐处核对原句和来源，标明读�
 $zzy-paper-review-jcr-1 对照上轮问题表、回复信和修订稿，用原编号说明哪些问题还有证据缺口。
 ```
 
+## 一次完整的预审
+
+```text
+$zzy-paper-review-jcr-1 请对项目中的主稿和补充材料做投稿前预审。先给出最影响投稿决定的一件事。核对原文短引和数据来源，复算关键结果，区分可保留的发现与超出证据的表述。按引用出现位置核对证据。输出中文报告、英文主要意见和 Excel 整改表。不修改原文件。无法核验的部分列明范围。
+```
+
+- 有目标期刊时加上全名、稿件类型、年份和学科类别，必要时提供有权使用的期刊说明。
+- 全程不联网时加上“只用本地材料，不调用外部服务”。此时创新性只能相对提供的研究评价。
+- 需要盲审时开新会话，仅提供稿件和必要的补充材料。需要复核时再附上一轮意见、回复和修订稿。受邀审稿须先确认期刊许可。
+- 注意区分“已运行原程序”“用原始数据独立复算”“按汇总值重算”“只读代码”。要求作者增补验证之前，先判断是否能收窄结论。
+
 ## 两个离线练习 / Offline examples
 
 以下是虚构短稿。可将每段单独交给 Skill，检查意见能否定位问题、给出可操作的修订建议，并说明证据边界。
@@ -45,6 +56,10 @@ Install only the [zzy-paper-review-jcr-1 directory](../skills/zzy-paper-review-j
 ```text
 $zzy-paper-review-jcr-1 Review this manuscript in English. Identify the strongest defensible contribution, challenge the central claims, and give a location, minimum repair and acceptance check for each major issue. Leave the original unchanged.
 ```
+
+To check the installation, try the [synthetic example](../examples/paper.md) in a private workspace. Only provide the manuscript to the reviewer for a blind attempt. Compare its response against the [worked review](../examples/review.md) afterwards.
+
+For the deterministic demonstration run `python3 examples/demo.py demo-run` from the repository root. It tests extraction, anchoring, calculation and tabulation with prepared example judgments. It does not invoke an LLM. Use a new output directory each time. The optional `--excel` flag needs openpyxl. The PDF text index needs pypdf. These tools are optional, and none of them should be given a confidential manuscript unless its use is authorized.
 
 The full review links claims to evidence and ranks findings from P0 (blocking) to P3 (presentation). Ask for a focused novelty check, citation audit, numerical check or revision review when needed. Literature access and computation depend on available tools. The skill distinguishes summary arithmetic from reproduction using original inputs. It cannot certify a journal quartile without a verifiable record or predict acceptance.
 

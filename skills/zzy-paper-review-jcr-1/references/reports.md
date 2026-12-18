@@ -18,21 +18,21 @@
 
 ### 给作者的意见 / Comments to the Authors
 
-**概述与评价 / Summary and assessment**  
+**概述与评价 / Summary and assessment**
 概括问题、设计、主要结果和贡献。说明哪一项证据最有说服力，再说明最重要的不确定性。针对发现写，避免复述摘要或泛泛称赞选题。
 
-**主要意见 / Major comments**  
+**主要意见 / Major comments**
 每项使用稳定编号 M1、M2 等。标题点明受到影响的主张。正文将稿件事实、解释、修订选择和验收依据写成一段。若证据只足以提问，明确指出答复将如何影响评价。即使某处措辞最值得优先处理，若改动局限于一句话且研究问题已获充分回答，可列为次要意见并说明原因，不必保留主要意见一栏。
 
-> **M1　跨站点泛化（方法 §2.3，表 2，结论第 1 段）**  
+> **M1　跨站点泛化（方法 §2.3，表 2，结论第 1 段）**
 > 方法写明按记录随机划分，表 2 只列出各组的记录数。读者无法判断测试集是否含有训练阶段见过的站点，这会影响对新站点性能的估计。请先报告各组站点数和交集。若有重叠，保留跨站点结论需要按站点隔离后重新评估，并给出各站点的误差。若研究目标限于已观测站点的新记录，请在摘要与结论中同步限定范围，说明该划分与实际应用场景的对应关系。
 
 对应的英文写法保留同样的证据限度。
 
-> **M1. Generalization to new sites (Section 2.3, Table 2, first paragraph of the conclusion)**  
+> **M1. Generalization to new sites (Section 2.3, Table 2, first paragraph of the conclusion)**
 > The split was randomized by record. Table 2 reports record counts, so it remains unclear whether any test sites also contributed training data. Please report the number of sites in each split and the overlap between splits. If sites overlap, the claim about unseen sites requires an evaluation on held-out sites with errors reported by site. If the intended use is prediction for new records at existing sites, please narrow the abstract and conclusion accordingly and explain how the split reflects that use.
 
-**次要意见 / Minor comments**  
+**次要意见 / Minor comments**
 用 m1、m2 等给出位置与具体修正。若图注缺单位足以改变读者对结果量级的理解，说明这一影响并重新评估严重性。
 
 > **m1（图 3b）** 纵轴写作“响应时间”，正文 §3.2 使用毫秒。请核实后在轴标签中补上单位。
@@ -63,3 +63,18 @@
 **只查数据**。逐项列出原文位置、原值、复算过程、可能的口径差异和需要核对之处。检查分母、精度、四舍五入及调整前后估计是否可比，再判定矛盾。
 
 **按表评分**。沿用表单量表和分值方向。每个分数附一句依据，不能评估的项标为“资料不足”或“不适用”。无指定量表时先说明自定标尺，不换算录用概率。
+
+## 完整预审示例（虚构短稿）
+
+**建议先核减外推范围，再决定是否补测试。** 所给片段中，新方法对同一台设备的 100 个窗口多判对 10 个。作者可保留这项观察。缺少其他工厂的独立数据，当前无法判断迁移效果。
+
+| 编号与原句位置 | 可验证证据与来源关系 | 证据限度、竞争解释和下一步 |
+|---|---|---|
+| C1 摘要“相对提升 10%” | 表 1 中 80/100 到 90/100。同一测试集的边际结果。 | 增加 10 个百分点，相对增加 12.5%。可能混淆单位。要检验配对差异还缺逐窗口结果和独立单位信息。 |
+| C2 摘要“推广到不同工厂” | 方法仅报告一台设备。C1 与 C2 共用一批窗口。 | 设备特征也可能解释性能。在现有证据下只报告同机结果。若坚持跨厂结论，先固定模型和阈值，再用未参与开发的工厂分组验证并报告厂间差异。 |
+
+**M1 · P2 · 已核算**　将摘要统一为“在所测设备的 100 个测试窗口中，准确率由 80% 提高至 90%，增加 10 个百分点”。验收时核对摘要、表 1 和结论的分母、方向及单位。若原作者另有基线，先核实该基线再处理。
+
+**M2 · P1 · 限于可见材料**　将跨厂外推收窄到已测设备。先核对附录是否另有独立厂区评估。若已有，检查开发与测试工厂是否重叠并更新正文，依据结果撤销或调整此意见。只见片段不对全稿作录用判断。
+
+交付前检查哪些结论依赖同一批数据。每项 P0/P1 均须指出撤销该意见的条件。首屏保留决策与首要行动，把逐行检索记录、计算过程和次要问题放到后续章节或附表。若需改稿，另外生成修订稿、变更位置、未完成工作清单，避免把补实验计划写成已完成的事实。

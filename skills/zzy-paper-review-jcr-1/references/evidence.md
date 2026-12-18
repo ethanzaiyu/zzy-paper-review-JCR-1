@@ -25,3 +25,14 @@ Report unique works and citation uses separately. State denominators and omissio
 3. Choose tolerances before comparing, justified by rounding, solver precision or sampling variation. Use absolute differences near zero. Report claimed vs calculated, units, difference, tolerance, steps and effect on interpretation. Distinguish percentage points from relative change and check the denominator.
 4. Check uncertainty at the independent unit, missingness, multiplicity, effect size and robustness to a plausible alternate specification. Do not treat a nonsignificant result as equivalence. Do not reconstruct raw observations as if measured.
 5. Label each result separately: inspected only / recalculated from summaries / reran supplied code / independently reproduced from inputs / failed / blocked. Save commands, versions, sanitized logs and outputs if requested. A matching plot alone cannot verify provenance.
+
+## Decision record and audit trail
+
+For an original contribution, separate priority (who did it first), improvement (which comparator and how much), and utility (for whom, under which constraints). Give a compact search log and closest-work matrix. If a required database was unavailable, name that gap. Never use a count of search results as proof of novelty.
+
+| Claim | Best alternative and source | Shared inputs and assumptions | Demonstrated difference | Uncontrolled differences | Safest wording |
+|---|---|---|---|---|---|
+
+Judge a citation only against the specific clause. Record corrections and versions where relevant. Distinguish an abstract that explicitly contradicts a claim from a silent abstract that leaves the claim unresolved. In reviews of missing or inaccessible sources, give the minimum original material that would settle the question.
+
+When possible check the submitted version against rendered equations, tables, legends and supplements. Do not substitute a script result for visual validation. Maintain an execution record with source digest, input provenance, selected commands, software versions, exclusions, observed output and unresolved limitations. Do not record credentials, names or identifying paths. Store private records only within the authorized project.
